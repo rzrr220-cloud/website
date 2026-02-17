@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Navigator - Shortest Path Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="header-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7">
+                    </path>
+                </svg>
+            </div>
+            <div class="header-title">
+                <h1>Campus Navigator</h1>
+                <p>Find the shortest path across campus</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="grid-layout">
+            <!-- Desktop Sidebar -->
+            <div class="desktop-sidebar">
+                <div class="control-panel">
+                    <h2>Route Planner</h2>
+
+                    <div class="location-select">
+                        <label for="startLocation">Starting Point</label>
+                        <select id="startLocation" class="custom-select">
+                            <option value="">Select starting point...</option>
+                        </select>
+                    </div>
+
+                    <div class="location-select">
+                        <label for="endLocation">Destination</label>
+                        <select id="endLocation" class="custom-select">
+                            <option value="">Select destination...</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" id="swapBtn">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                            </svg>
+                            Swap
+                        </button>
+                        <button class="btn btn-primary" id="clearBtn">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+
+                    <div id="pathInfo" class="path-info" style="display: none;">
+                        <h3>Route Information</h3>
+                        <p id="pathDetails"></p>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <h3>Map Legend</h3>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #6366f1;"></div>
+                        <span class="legend-text">Building Entrance</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #8b5cf6;"></div>
+                        <span class="legend-text">Street Node / Road</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #059669;"></div>
+                        <span class="legend-text">Main Gate Entrance</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #10b981;"></div>
+                        <span class="legend-text">Start Location (S)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #ef4444;"></div>
+                        <span class="legend-text">Destination (E)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Panels -->
+            <div class="mobile-panels">
+                <div id="mapPanel" class="panel active">
+                    <div class="control-panel" style="box-shadow: none; padding: 0; margin-bottom: 1rem;">
+                        <h2>Route Planner</h2>
+
+                        <div class="location-select">
+                            <label for="startLocationMobile">Starting Point</label>
+                            <select id="startLocationMobile" class="custom-select">
+                                <option value="">Select starting point...</option>
+                            </select>
+                        </div>
+
+                        <div class="location-select">
+                            <label for="endLocationMobile">Destination</label>
+                            <select id="endLocationMobile" class="custom-select">
+                                <option value="">Select destination...</option>
+                            </select>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-secondary" id="swapBtnMobile">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                                </svg>
+                                Swap
+                            </button>
+                            <button class="btn btn-primary" id="clearBtnMobile">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                                Clear
+                            </button>
+                        </div>
+
+                        <div id="pathInfoMobile" class="path-info" style="display: none;">
+                            <h3>Route Information</h3>
+                            <p id="pathDetailsMobile"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="searchPanel" class="panel">
+                    <h2>Search Locations</h2>
+                    <div class="facility-grid" id="searchGrid"></div>
+                </div>
+
+                <div id="facilitiesPanel" class="panel">
+                    <h2>Campus Facilities</h2>
+                    <div class="facility-grid" id="facilitiesGrid"></div>
+                </div>
+
+                <div id="emergencyPanel" class="panel">
+                    <h2>Emergency Services</h2>
+                    <div class="facility-grid" id="emergencyGrid"></div>
+                </div>
+            </div>
+
+            <!-- Map Canvas -->
+            <div class="map-container">
+                <canvas id="campusCanvas" width="900" height="700"></canvas>
+
+                <!-- Map Controls -->
+                <div class="map-controls">
+                    <button class="control-btn" id="zoomInBtn" title="Zoom In">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4">
+                            </path>
+                        </svg>
+                    </button>
+                    <button class="control-btn" id="zoomOutBtn" title="Zoom Out">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                        </svg>
+                    </button>
+                    <button class="control-btn" id="resetViewBtn" title="Reset View">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <div class="bottom-nav">
+        <div class="bottom-nav-content">
+            <button class="nav-item active" data-tab="map">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7">
+                    </path>
+                </svg>
+                <span>Map</span>
+            </button>
+            <button class="nav-item" data-tab="search">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <span>Search</span>
+            </button>
+            <button class="nav-item" data-tab="facilities">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                    </path>
+                </svg>
+                <span>Facilities</span>
+            </button>
+            <button class="nav-item" data-tab="emergency">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                    </path>
+                </svg>
+                <span>Emergency</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Locate Button -->
+    <button class="locate-button" id="locateBtn" title="Locate Me">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z">
+            </path>
+        </svg>
+    </button>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span id="notificationText"></span>
+    </div>
+
+    <!-- Bottom Sheet -->
+    <div class="bottom-sheet" id="bottomSheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-content">
+            <h2 id="sheetTitle">Location Details</h2>
+            <p id="sheetDescription">Description goes here</p>
+            <div class="sheet-actions">
+                <button class="btn btn-secondary" id="sheetClose">Close</button>
+                <button class="btn btn-primary" id="sheetSetStart">Set as Start</button>
+                <button class="btn btn-primary" id="sheetSetEnd">Set as Destination</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
